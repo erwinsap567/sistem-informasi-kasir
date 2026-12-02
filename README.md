@@ -124,3 +124,60 @@ https://github.com/erwinsap567/sistem-informasi-kasir
 ## Tujuan Proyek
 
 Proyek ini dibuat untuk memenuhi tugas proyek pemrograman sekaligus menerapkan konsep pemrograman Python, OOP, REST API, dan pengelolaan kode menggunakan GitHub.
+
+## Menjalankan dengan Docker
+
+### Persiapan
+
+Pastikan Docker Desktop sudah berjalan.
+Buka terminal di folder proyek yang berisi Dockerfile.
+
+### Membuat image
+
+```powershell
+docker build -t sistem-informasi-kasir:1.0 .
+```
+
+### Membuat dan menjalankan container pertama kali
+
+Pastikan port 5000 belum digunakan aplikasi lain, lalu jalankan:
+
+```powershell
+docker run -d --name kasir-container -p 5000:5000 sistem-informasi-kasir:1.0
+```
+
+### Memeriksa container
+
+```powershell
+docker ps -a --filter "name=kasir-container"
+```
+
+Jika statusnya `Up`, aplikasi sedang berjalan.
+
+Jika container sudah ada tetapi statusnya `Exited`, jalankan:
+
+```powershell
+docker start kasir-container
+```
+
+### Mengakses API
+
+Buka [daftar produk](http://localhost:5000/api/produk) di browser.
+
+### Melihat log aplikasi
+
+```powershell
+docker logs --tail 30 kasir-container
+```
+
+### Menghentikan container
+
+```powershell
+docker stop kasir-container
+```
+
+### Catatan penyimpanan
+
+Data aplikasi disimpan sementara di memori. Perubahan produk,
+stok, dan riwayat transaksi akan kembali ke kondisi awal saat
+aplikasi dimulai ulang.
