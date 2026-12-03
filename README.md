@@ -4,6 +4,9 @@ Saya mengalami masalah pada laptop saya ,sehingga saya harus mengerjakan tugas t
 # NPM  : 2371020069
 # SISTEM INFORMASI KASIR SEDERHANA
 
+# Link video Google drive
+https://drive.google.com/file/d/1fRPXl9V6YI61UgKKTZVxyIiViIgEJ4RC/view?usp=sharing
+
 Aplikasi Sistem Informasi Kasir Sederhana menggunakan bahasa pemrograman Python dan framework Flask.
 
 ## Deskripsi Proyek
@@ -178,8 +181,8 @@ docker logs --tail 30 kasir-container
 ```powershell
 docker stop kasir-container
 ```
-### LINK VIDEO GOOGLE DRIVE
-[  ]
+
+
 ### Catatan penyimpanan
 
 Data aplikasi disimpan sementara di memori. Perubahan produk,
