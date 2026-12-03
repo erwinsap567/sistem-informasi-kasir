@@ -1,4 +1,5 @@
-
+# NAMA : Erwin Saputra
+# NPM  : 2371020069
 # SISTEM INFORMASI KASIR SEDERHANA
 
 Aplikasi Sistem Informasi Kasir Sederhana menggunakan bahasa pemrograman Python dan framework Flask.
