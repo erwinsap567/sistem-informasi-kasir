@@ -1,5 +1,6 @@
 
 from flask import Flask, jsonify, request
+from flask import render_template
 from datetime import datetime
 
 
@@ -211,18 +212,13 @@ def validasi_produk(data, wajib_lengkap=True):
 # Halaman utama API
 @app.route("/", methods=["GET"])
 def beranda():
-    return jsonify({
-        "pesan": "API Sistem Informasi Kasir Sederhana",
-        "status": "Berjalan",
-        "endpoint": [
-            "GET /api/produk",
-            "POST /api/produk",
-            "PUT /api/produk/<kode>",
-            "DELETE /api/produk/<kode>",
-            "GET /api/riwayat",
-            "POST /api/transaksi"
-        ]
-    }), 200
+    return render_template("index.html", nama_kasir=kasir.nama)
+
+
+# Informasi REST API
+@app.route('/api', methods=['GET'])
+def informasi_api():
+    return (jsonify({'pesan': 'API Sistem Informasi Kasir Sederhana', 'status': 'Berjalan', 'endpoint': ['GET /api/produk', 'POST /api/produk', 'PUT /api/produk/<kode>', 'DELETE /api/produk/<kode>', 'GET /api/riwayat', 'POST /api/transaksi']}), 200)
 
 
 # GET: Menampilkan seluruh produk
@@ -396,4 +392,4 @@ def kesalahan_server(error):
 # MENJALANKAN SERVER
 # ==============================
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000, debug=True)
+    app.run(host='0.0.0.0', port=5000, debug=False)

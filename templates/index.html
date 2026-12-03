@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163e35">
+  <meta name="description" content="Kelola produk, transaksi, dan riwayat penjualan dalam satu aplikasi kasir.">
+  <title>Kasir — Sistem Informasi Kasir</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/kasir.css') }}">
+  <script src="{{ url_for('static', filename='js/kasir.js') }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Langsung ke konten</a>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-shop" viewBox="0 0 24 24"><path d="M3 10h18l-2-6H5l-2 6Z"/><path d="M3 10v2a2.25 2.25 0 0 0 4.5 0 2.25 2.25 0 0 0 4.5 0 2.25 2.25 0 0 0 4.5 0 2.25 2.25 0 0 0 4.5 0v-2M5 14v6h14v-6M10 20v-5h4v5M8 4l-.5 6M16 4l.5 6"/></symbol>
+      <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 3h2l2.4 12h11.9l1.8-8H6M8 15l-1 3h12"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z M3 8v9l9 5 9-5V8M12 13v9M7.5 5.5l9 5"/></symbol>
+      <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3l2 1 2-1 3 1 3-1 2 1 2-1v18l-2-1-2 1-3-1-3 1-2-1-2 1V3Z M9 8h6M9 12h6M9 16h3"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l5-1L20 8a2.12 2.12 0 0 0-5-5L4 14l-1 7 7-2"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M19.5 11A7.5 7.5 0 0 0 6.8 5.9L4 9M4.5 13a7.5 7.5 0 0 0 12.7 5.1L20 15"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-3M7 14h10v7H7v-7M17 11h1"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 8V5H5a2 2 0 0 0 0 4h16v11H5a2 2 0 0 1-2-2V7M21 12h-5v5h5"/><path d="M17.5 14.5h.1"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4.6 2.4 18.2A1.9 1.9 0 0 0 4 21h16a1.9 1.9 0 0 0 1.6-2.8L13.7 4.6a2 2 0 0 0-3.4 0Z M12 9v5M12 17h.01"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar" aria-label="Navigasi aplikasi">
+      <a class="brand" href="/" aria-label="Kasir, halaman utama">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-shop"/></svg></span>
+        <span class="brand-copy"><strong>Kasir<span>.</span></strong><span>Sistem Informasi Kasir</span></span>
+      </a>
+      <div class="sidebar-divider"></div>
+      <p class="nav-label">MENU UTAMA</p>
+      <nav class="sidebar-nav" aria-label="Menu utama">
+        <button class="nav-item active" type="button" data-view="kasir" aria-current="page" title="Kasir"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span>Kasir</span><span class="nav-selected-mark" aria-hidden="true"></span></button>
+        <button class="nav-item" type="button" data-view="produk" title="Produk"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg><span>Produk</span><span class="nav-selected-mark" aria-hidden="true"></span></button>
+        <button class="nav-item" type="button" data-view="riwayat" title="Riwayat"><svg class="icon" aria-hidden="true"><use href="#i-receipt"/></svg><span>Riwayat</span><span class="nav-selected-mark" aria-hidden="true"></span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="session-note"><span class="session-note-icon"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></span><strong>Penyimpanan sementara</strong><p>Data kembali ke kondisi awal saat aplikasi dimulai ulang.</p></div>
+        <div class="profile"><span class="profile-avatar" aria-hidden="true">{{ nama_kasir[:1] }}</span><div class="profile-copy"><strong>{{ nama_kasir }}</strong><span>Petugas kasir</span></div></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="main-content">
+      <header class="topbar">
+        <div class="page-heading"><p class="eyebrow">RUANG KERJA TOKO</p><h1 id="page-title">Kasir</h1><p id="page-subtitle">Siap melayani pelanggan berikutnya.</p></div>
+        <div class="topbar-actions"><div class="date-display"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span id="current-date">—</span></div><button class="button button-secondary refresh-button" id="refresh-button" type="button" title="Muat ulang data"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><span>Muat ulang</span></button></div>
+      </header>
+
+      <div class="error-banner" id="error-banner" role="alert" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><p id="error-banner-text"></p><button type="button" class="button button-small button-secondary" id="retry-button">Coba lagi</button></div>
+
+      <section class="metrics-grid" aria-label="Ringkasan toko">
+        <article class="metric-card metric-revenue-card"><div><p class="metric-label">Total penjualan</p><strong class="metric-value" id="metric-revenue">—</strong><p class="metric-caption">Dari transaksi yang tersimpan</p></div><span class="metric-icon metric-icon-green"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg></span></article>
+        <article class="metric-card"><div><p class="metric-label">Transaksi tersimpan</p><strong class="metric-value" id="metric-transactions">—</strong><p class="metric-caption">Transaksi berhasil</p></div><span class="metric-icon metric-icon-blue"><svg class="icon" aria-hidden="true"><use href="#i-receipt"/></svg></span></article>
+        <article class="metric-card"><div><p class="metric-label">Produk tersedia</p><strong class="metric-value" id="metric-products">—</strong><p class="metric-caption">Jenis produk dengan stok</p></div><span class="metric-icon metric-icon-amber"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></span></article>
+      </section>
+
+      <div class="workspace-toolbar"><div class="search-field"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><label class="visually-hidden" for="global-search">Cari nama atau kode produk</label><input id="global-search" type="search" placeholder="Cari nama atau kode produk…" autocomplete="off"><span class="search-hint" aria-hidden="true">Cari</span></div><span class="sync-status" id="sync-status" role="status">Menghubungkan…</span></div>
+
+      <section id="view-kasir" class="app-view" aria-label="Kasir">
+        <div class="pos-layout">
+          <section class="catalog" aria-labelledby="catalog-title">
+            <div class="section-heading"><div><div class="section-title-line"><h2 id="catalog-title">Pilih produk</h2><span class="count-badge" id="product-count">0 produk</span></div><p>Klik Tambah untuk memasukkan produk ke keranjang.</p></div><a class="mobile-cart-link" href="#cart-panel"><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg>Keranjang</a></div>
+            <div class="filter-tabs" role="group" aria-label="Filter ketersediaan produk"><button class="filter-tab active" type="button" data-filter="all" aria-pressed="true">Semua produk</button><button class="filter-tab" type="button" data-filter="low" aria-pressed="false">Stok menipis</button><button class="filter-tab" type="button" data-filter="out" aria-pressed="false">Stok habis</button></div>
+            <div class="product-grid" id="product-grid" aria-live="polite"><div class="skeleton-card" aria-label="Memuat produk"></div><div class="skeleton-card" aria-hidden="true"></div><div class="skeleton-card" aria-hidden="true"></div><div class="skeleton-card" aria-hidden="true"></div></div>
+            <p class="catalog-note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>Stok menipis: tersisa 1–5 unit.</p>
+          </section>
+
+          <aside class="cart-panel" id="cart-panel" aria-labelledby="cart-title">
+            <div class="cart-heading"><div class="cart-title-group"><span class="cart-heading-icon"><svg class="icon" aria-hidden="true"><use href="#i-receipt"/></svg></span><div><h2 id="cart-title">Pesanan baru</h2><span class="cart-subtitle">Transaksi tunai</span></div></div><span class="count-badge cart-count" id="cart-count">0</span></div>
+            <div class="cart-list-heading"><span>Daftar belanja</span><button type="button" class="text-button" id="cart-clear" disabled>Kosongkan</button></div>
+            <div class="cart-items" id="cart-items"><div class="empty-state cart-empty"><div class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg></div><h3>Keranjang masih kosong</h3><p>Pilih produk untuk memulai transaksi.</p></div></div>
+            <div class="cart-checkout"><div class="cart-total-row"><span>Total belanja</span><strong id="cart-total">Rp0</strong></div><div class="payment-field"><label for="payment-input">Uang diterima</label><div class="money-input"><span>Rp</span><input type="number" id="payment-input" inputmode="numeric" min="0" step="1" placeholder="0" autocomplete="off" aria-describedby="payment-help"></div><p class="field-help" id="payment-help">Masukkan nominal pembayaran pelanggan.</p></div><div class="payment-presets" aria-label="Pilihan nominal pembayaran"><button class="payment-quick" type="button" data-payment="exact">Uang pas</button><button class="payment-quick" type="button" data-payment="20000">20.000</button><button class="payment-quick" type="button" data-payment="50000">50.000</button><button class="payment-quick" type="button" data-payment="100000">100.000</button></div><div class="change-row"><span id="change-label">Kembalian</span><strong id="change-value">Rp0</strong></div><p id="cart-error" class="inline-error" role="alert" hidden></p><button class="button button-primary checkout-button" id="checkout-button" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg>Proses pembayaran</button><p class="checkout-note"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Stok diperbarui setelah transaksi berhasil.</p></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="view-produk" class="app-view" aria-labelledby="inventory-title" hidden>
+        <div class="section-heading inventory-heading"><div><div class="section-title-line"><h2 id="inventory-title">Daftar produk</h2><span class="count-badge" id="inventory-count">0 produk</span></div><p>Kelola harga dan stok barang di toko.</p></div><button class="button button-primary" id="add-product-button" type="button"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Tambah produk</button></div>
+        <div class="table-card"><div class="table-scroll"><table class="data-table products-table"><thead><tr><th scope="col">Produk</th><th scope="col">Harga jual</th><th scope="col">Stok</th><th scope="col">Status</th><th scope="col" class="actions-column">Aksi</th></tr></thead><tbody id="products-table-body"></tbody></table></div><div id="products-empty" class="empty-state table-empty" hidden><div class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></div><h3>Produk belum ditemukan</h3><p>Coba kata pencarian lain atau tambahkan produk baru.</p></div></div>
+      </section>
+
+      <section id="view-riwayat" class="app-view" aria-labelledby="history-title" hidden>
+        <div class="section-heading"><div><div class="section-title-line"><h2 id="history-title">Riwayat transaksi</h2><span class="count-badge" id="history-count">0 transaksi</span></div><p>Lihat kembali rincian penjualan dan cetak struk.</p></div></div>
+        <div class="table-card"><div class="table-scroll"><table class="data-table history-table"><thead><tr><th scope="col">Nomor transaksi</th><th scope="col">Waktu</th><th scope="col">Item</th><th scope="col">Total</th><th scope="col" class="actions-column">Aksi</th></tr></thead><tbody id="history-table-body"></tbody></table></div><div id="history-empty" class="empty-state table-empty" hidden><div class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-receipt"/></svg></div><h3>Belum ada transaksi</h3><p>Transaksi yang berhasil akan muncul di sini.</p></div></div>
+      </section>
+      <footer class="workspace-footer"><span>Sistem Informasi Kasir</span><span>Produk tertata. Transaksi tercatat.</span></footer>
+    </main>
+  </div>
+
+  <dialog id="product-dialog" class="modal product-modal" aria-labelledby="product-dialog-title"><div class="modal-heading"><div><p class="eyebrow">KELOLA PRODUK</p><h2 id="product-dialog-title">Tambah produk</h2></div><button class="icon-button" type="button" data-close-dialog="product-dialog" aria-label="Tutup formulir produk"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><form id="product-form"><div class="form-grid"><div class="form-field"><label for="product-code">Kode produk</label><input id="product-code" name="kode" type="text" placeholder="Contoh: P005" maxlength="64" required autocomplete="off"><p class="field-help">Gunakan kode yang belum terdaftar.</p></div><div class="form-field form-field-full"><label for="product-name">Nama produk</label><input id="product-name" name="nama" type="text" placeholder="Contoh: Teh Botol 350ml" maxlength="120" required autocomplete="off"></div><div class="form-field"><label for="product-price">Harga jual (Rp)</label><input id="product-price" name="harga" type="number" min="0" step="1" inputmode="numeric" placeholder="0" required></div><div class="form-field"><label for="product-stock">Stok (unit)</label><input id="product-stock" name="stok" type="number" min="0" step="1" inputmode="numeric" placeholder="0" required></div></div><p id="product-form-error" class="inline-error" role="alert" hidden></p><div class="modal-actions"><button class="button button-secondary" type="button" data-close-dialog="product-dialog">Batal</button><button class="button button-primary" id="product-save" type="submit">Simpan produk</button></div></form></dialog>
+
+  <dialog id="confirm-dialog" class="modal confirm-modal" aria-labelledby="confirm-title" aria-describedby="confirm-message"><div class="confirm-icon"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg></div><h2 id="confirm-title">Hapus produk?</h2><p id="confirm-message">Produk akan dihapus dari daftar.</p><div class="modal-actions"><button class="button button-secondary" type="button" data-close-dialog="confirm-dialog">Batal</button><button class="button button-danger" id="confirm-action" type="button">Hapus produk</button></div></dialog>
+
+  <dialog id="receipt-dialog" class="modal receipt-modal" aria-labelledby="receipt-dialog-title"><div class="modal-heading"><h2 id="receipt-dialog-title">Struk transaksi</h2><button class="icon-button" type="button" data-close-dialog="receipt-dialog" aria-label="Tutup struk"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><div id="receipt-content"></div><div class="modal-actions"><button class="button button-secondary" type="button" data-close-dialog="receipt-dialog">Selesai</button><button class="button button-primary" id="receipt-print" type="button"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Cetak struk</button></div></dialog>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+  <section id="print-receipt" aria-label="Struk untuk dicetak"></section>
+  <noscript><div class="noscript-notice">Aktifkan JavaScript di Chrome untuk menggunakan aplikasi kasir.</div></noscript>
+</body>
+</html>
