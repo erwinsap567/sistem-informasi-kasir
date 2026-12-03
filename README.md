@@ -1,3 +1,5 @@
+# Catatan untuk dosen saya (Bapak Wawan Gunawan)
+Saya mengalami masalah pada laptop saya ,sehingga saya harus mengerjakan tugas tersebut di Laptop Temen saya dengan cara Github Colaborasi 
 # NAMA : Erwin Saputra
 # NPM  : 2371020069
 # SISTEM INFORMASI KASIR SEDERHANA
