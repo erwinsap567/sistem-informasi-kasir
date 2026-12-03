@@ -176,7 +176,8 @@ docker logs --tail 30 kasir-container
 ```powershell
 docker stop kasir-container
 ```
-
+### LINK VIDEO GOOGLE DRIVE
+[  ]
 ### Catatan penyimpanan
 
 Data aplikasi disimpan sementara di memori. Perubahan produk,
